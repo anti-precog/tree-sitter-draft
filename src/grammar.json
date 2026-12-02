@@ -9,11 +9,15 @@
         "members": [
           {
             "type": "SYMBOL",
-            "name": "group"
+            "name": "header"
           },
           {
             "type": "SYMBOL",
-            "name": "header"
+            "name": "context"
+          },
+          {
+            "type": "SYMBOL",
+            "name": "sub_context"
           },
           {
             "type": "ALIAS",
@@ -49,73 +53,9 @@
           {
             "type": "SYMBOL",
             "name": "comment"
-          },
-          {
-            "type": "SYMBOL",
-            "name": "sub_context"
           }
         ]
       }
-    },
-    "group": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "SYMBOL",
-          "name": "context"
-        },
-        {
-          "type": "REPEAT1",
-          "content": {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "SYMBOL",
-                "name": "header"
-              },
-              {
-                "type": "ALIAS",
-                "content": {
-                  "type": "SYMBOL",
-                  "name": "narration"
-                },
-                "named": true,
-                "value": "paragraph"
-              },
-              {
-                "type": "ALIAS",
-                "content": {
-                  "type": "SYMBOL",
-                  "name": "quotation"
-                },
-                "named": true,
-                "value": "paragraph"
-              },
-              {
-                "type": "ALIAS",
-                "content": {
-                  "type": "SYMBOL",
-                  "name": "dialog"
-                },
-                "named": true,
-                "value": "paragraph"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "asterix"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "comment"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "sub_context"
-              }
-            ]
-          }
-        }
-      ]
     },
     "header": {
       "type": "SEQ",
@@ -143,7 +83,7 @@
     },
     "comment": {
       "type": "PATTERN",
-      "value": "[\\/\\/]+[^\\n]*\\n"
+      "value": "[ \\t]+[^\\n]*\\n"
     },
     "context": {
       "type": "SEQ",
@@ -396,7 +336,7 @@
     },
     "text": {
       "type": "PATTERN",
-      "value": "[^-—_ \\t\\/„”\\n][^„”\\n]*"
+      "value": "[^-—_\\t„”\\n][^„”\\n]*"
     },
     "_open_speech": {
       "type": "SEQ",
@@ -460,11 +400,7 @@
       "value": "\\s"
     }
   ],
-  "conflicts": [
-    [
-      "group"
-    ]
-  ],
+  "conflicts": [],
   "precedences": [],
   "externals": [],
   "inline": [],

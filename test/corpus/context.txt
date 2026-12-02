@@ -1,34 +1,14 @@
-=============
-empty context
-=============
-
--- context --
-narraction
-
-------
-
-(document
-  (group
-    (context
-      (info))
-	(paragraph
-	  (text))))
-
-
-
-===================
-empty context error
-===================
+=======
+context
+=======
 
 -- context --
 
 ------
 
 (document
-  (group
-    (context
-      (info))
-        (MISSING comment)))
+  (context
+    (info)))
 
 ===========
 sub_context
@@ -74,16 +54,14 @@ sub_context without info
 No context
 ==========
 
- -- no context
- -- no context --
+ -- Comment
+ -- Comment --
 
 ------
 
 (document
-  (paragraph
-    (text))
-  (paragraph
-    (text)))
+  (comment)
+  (comment))
 
 ==============
 broken context
@@ -96,6 +74,6 @@ broken context
 (document
   (ERROR
     (UNEXPECTED 'c'))
-  (sub_context))
+  (comment))
 
 
