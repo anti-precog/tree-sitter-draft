@@ -80,8 +80,10 @@ No context
 ------
 
 (document
-  (comment)
-  (comment))
+  (paragraph
+    (text))
+  (paragraph
+    (text)))
 
 ==============
 broken context
@@ -94,6 +96,6 @@ broken context
 (document
   (ERROR
     (UNEXPECTED 'c'))
-  (comment))
+  (sub_context))
 
 
