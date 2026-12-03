@@ -22,8 +22,8 @@ _ HEADER
 
 (document
   (ERROR
-    (prefix)
-    (UNEXPECTED 'H')))
+    (prefix))
+  (comment))
 
 
 ==================

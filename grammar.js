@@ -1,6 +1,6 @@
 module.exports = grammar({
   name: "draft",
-
+  extras: ($) => [],
   rules: {
     // ==========================================
     // 0. MAIN DOCUMENT ROOT
@@ -14,15 +14,16 @@ module.exports = grammar({
           alias($.narration, $.paragraph),
           alias($.quotation, $.paragraph),
           alias($.dialog, $.paragraph),
-          $.asterix,
+          $.asteriks,
           $.comment,
+          $._eol,
         ),
       ),
 
     // ==========================================
     // 1. HEADER
     // ==========================================
-    header: ($) => seq($.prefix, $.name),
+    header: ($) => seq($.prefix, $.name, $._eol),
 
     prefix: ($) => "_",
     name: ($) => token.immediate(/[^\- \t\n][^\n]*/),
@@ -35,7 +36,7 @@ module.exports = grammar({
     // ==========================================
     // 3. CONTEXT
     // ==========================================
-    context: ($) => seq("--", $.info, "--", $._eol),
+    context: ($) => prec(1, seq("--", $.info, "--", $._eol)),
 
     sub_context: ($) => seq("--", optional($.info), optional($.label), $._eol),
 
@@ -43,9 +44,9 @@ module.exports = grammar({
     label: ($) => seq("[", token.immediate(/[^\[\]\n]+/), "]"),
 
     // ==========================================
-    // 4. ASTERIX
+    // 4. ASTERIKS
     // ==========================================
-    asterix: ($) => /\*{1,3}\n/,
+    asteriks: ($) => /\*{1,3}\n/,
 
     // ==========================================
     // 5. NARRATION
@@ -83,7 +84,7 @@ module.exports = grammar({
     // 8. HIDDEN HELPERS
     // ==========================================
     _open_quote: ($) => seq("„", /[^„”\n]+/, "”"),
-    text: ($) => /[^-—_\t„”\n][^„”\n]*/,
+    text: ($) => /[^\-—_\*\[\]\t„”\n][^„”\n]*/,
 
     _open_speech: ($) => seq("—", /[^„”—\n]+/, "—"),
     _end_speech: ($) => seq("—", /[^„”—\n]+/, $._eol),

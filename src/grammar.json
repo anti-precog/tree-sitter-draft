@@ -48,11 +48,15 @@
           },
           {
             "type": "SYMBOL",
-            "name": "asterix"
+            "name": "asteriks"
           },
           {
             "type": "SYMBOL",
             "name": "comment"
+          },
+          {
+            "type": "SYMBOL",
+            "name": "_eol"
           }
         ]
       }
@@ -67,6 +71,10 @@
         {
           "type": "SYMBOL",
           "name": "name"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_eol"
         }
       ]
     },
@@ -86,25 +94,29 @@
       "value": "[ \\t]+[^\\n]*\\n"
     },
     "context": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "STRING",
-          "value": "--"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "info"
-        },
-        {
-          "type": "STRING",
-          "value": "--"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "_eol"
-        }
-      ]
+      "type": "PREC",
+      "value": 1,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "STRING",
+            "value": "--"
+          },
+          {
+            "type": "SYMBOL",
+            "name": "info"
+          },
+          {
+            "type": "STRING",
+            "value": "--"
+          },
+          {
+            "type": "SYMBOL",
+            "name": "_eol"
+          }
+        ]
+      }
     },
     "sub_context": {
       "type": "SEQ",
@@ -170,7 +182,7 @@
         }
       ]
     },
-    "asterix": {
+    "asteriks": {
       "type": "PATTERN",
       "value": "\\*{1,3}\\n"
     },
@@ -336,7 +348,7 @@
     },
     "text": {
       "type": "PATTERN",
-      "value": "[^-—_\\t„”\\n][^„”\\n]*"
+      "value": "[^\\-—_\\*\\[\\]\\t„”\\n][^„”\\n]*"
     },
     "_open_speech": {
       "type": "SEQ",
@@ -394,12 +406,7 @@
       "value": "\n"
     }
   },
-  "extras": [
-    {
-      "type": "PATTERN",
-      "value": "\\s"
-    }
-  ],
+  "extras": [],
   "conflicts": [],
   "precedences": [],
   "externals": [],

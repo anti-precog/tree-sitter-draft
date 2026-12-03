@@ -39,15 +39,13 @@ sub_context with label
 sub_context without info
 ========================
 
--- [label]
+--[label]
 
 ------
 
 (document
   (sub_context
-	(label)))
-
-
+    (label)))
 
 
 ==========
@@ -72,8 +70,8 @@ broken context
 ------
 
 (document
-  (ERROR
-    (UNEXPECTED 'c'))
-  (comment))
+  (sub_context
+    (ERROR
+	  (text))))
 
 

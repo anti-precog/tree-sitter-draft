@@ -17,7 +17,7 @@ Narrative.
     (text))
   (paragraph
     (speech))
-  (asterix))
+  (asteriks))
 
 
 ===================
