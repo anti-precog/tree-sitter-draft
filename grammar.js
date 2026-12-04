@@ -14,7 +14,7 @@ module.exports = grammar({
           alias($.narration, $.paragraph),
           alias($.quotation, $.paragraph),
           alias($.dialog, $.paragraph),
-          $.asteriks,
+          $.asterisk,
           $.comment,
           $._eol,
         ),
@@ -44,9 +44,9 @@ module.exports = grammar({
     label: ($) => seq("[", token.immediate(/[^\[\]\n]+/), "]"),
 
     // ==========================================
-    // 4. ASTERIKS
+    // 4. ASTERISK
     // ==========================================
-    asteriks: ($) => /\*{1,3}\n/,
+    asterisk: ($) => /\*{1,3}\n/,
 
     // ==========================================
     // 5. NARRATION

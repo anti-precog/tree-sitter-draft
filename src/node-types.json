@@ -24,7 +24,7 @@
       "required": false,
       "types": [
         {
-          "type": "asteriks",
+          "type": "asterisk",
           "named": true
         },
         {
@@ -148,7 +148,7 @@
     "named": false
   },
   {
-    "type": "asteriks",
+    "type": "asterisk",
     "named": true
   },
   {
