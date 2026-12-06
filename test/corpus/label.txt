@@ -1,0 +1,66 @@
+=====
+label
+=====
+
+text [label]
+
+------
+
+(document
+  (paragraph
+    (text)
+	(label)))
+
+============
+mulit lables
+============
+
+text [label][label]
+
+------
+
+(document
+  (paragraph
+    (text)
+	(label)
+	(label)))
+
+
+===================
+label after context
+===================
+
+text|info[label]
+
+------
+
+(document
+  (paragraph
+    (text)
+	(context
+	  (info))
+	(label)))
+
+
+===========
+mix label
+===========
+
+text[label]
+— dialogue.[label]
+— dialogue — narrative.[label]
+
+------
+
+(document
+  (paragraph
+    (text)
+	(label))
+  (paragraph
+    (speech)
+	(label))
+  (paragraph
+    (speech)
+	(text)
+	(label)))
+

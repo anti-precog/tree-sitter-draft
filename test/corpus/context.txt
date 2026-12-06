@@ -1,77 +1,69 @@
 =======
+section
+=======
+
+> context
+
+------
+
+(document
+  (section
+    (info)))
+
+=======
 context
 =======
 
--- context --
+text|info
+text |info
+text| info
 
 ------
 
 (document
-  (context
-    (info)))
+  (paragraph
+    (text)
+	(context
+	  (info)))
+  (paragraph
+    (text)
+	(context
+	  (info)))
+  (paragraph
+    (text)
+	(context
+	  (info))))
+
+
+
 
 ===========
-sub_context
+mix context
 ===========
 
--- sub_context
+text|info
+— dialogue.|info
+— dialogue — narrative.|info
+„quote”|info
 
 ------
 
 (document
-  (sub_context
-    (info)))
-
-======================
-sub_context with label
-======================
-
--- sub_context [label]
-
-------
-
-(document
-  (sub_context
-    (info)
-	(label)))
-
-========================
-sub_context without info
-========================
-
---[label]
-
-------
-
-(document
-  (sub_context
-    (label)))
-
-
-==========
-No context
-==========
-
- -- Comment
- -- Comment --
-
-------
-
-(document
-  (comment)
-  (comment))
-
-==============
-broken context
-==============
-
---context --
-
-------
-
-(document
-  (sub_context
-    (ERROR
-	  (text))))
-
+  (paragraph
+    (text)
+	(context
+	  (info)))
+  (paragraph
+    (speech)
+	(context
+	  (info)))
+  (paragraph
+    (speech)
+	(text)
+	(context
+	  (info)))
+  (paragraph
+	(quote)
+	(context
+	  (info))))
 

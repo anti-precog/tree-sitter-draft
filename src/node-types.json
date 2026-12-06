@@ -4,7 +4,7 @@
     "named": true,
     "fields": {},
     "children": {
-      "multiple": false,
+      "multiple": true,
       "required": true,
       "types": [
         {
@@ -28,15 +28,7 @@
           "named": true
         },
         {
-          "type": "comment",
-          "named": true
-        },
-        {
-          "type": "context",
-          "named": true
-        },
-        {
-          "type": "header",
+          "type": "footer",
           "named": true
         },
         {
@@ -44,26 +36,46 @@
           "named": true
         },
         {
-          "type": "sub_context",
+          "type": "section",
+          "named": true
+        },
+        {
+          "type": "title",
           "named": true
         }
       ]
     }
   },
   {
-    "type": "header",
+    "type": "footer",
     "named": true,
     "fields": {},
     "children": {
-      "multiple": true,
+      "multiple": false,
       "required": true,
       "types": [
         {
-          "type": "name",
+          "type": "djot",
           "named": true
         },
         {
-          "type": "prefix",
+          "type": "markdown",
+          "named": true
+        },
+        {
+          "type": "mediawiki",
+          "named": true
+        },
+        {
+          "type": "none",
+          "named": true
+        },
+        {
+          "type": "norg",
+          "named": true
+        },
+        {
+          "type": "org",
           "named": true
         }
       ]
@@ -82,6 +94,14 @@
       "multiple": true,
       "required": true,
       "types": [
+        {
+          "type": "context",
+          "named": true
+        },
+        {
+          "type": "label",
+          "named": true
+        },
         {
           "type": "quote",
           "named": true
@@ -103,17 +123,12 @@
     "fields": {}
   },
   {
-    "type": "speech",
-    "named": true,
-    "fields": {}
-  },
-  {
-    "type": "sub_context",
+    "type": "section",
     "named": true,
     "fields": {},
     "children": {
       "multiple": true,
-      "required": false,
+      "required": true,
       "types": [
         {
           "type": "info",
@@ -127,16 +142,40 @@
     }
   },
   {
+    "type": "speech",
+    "named": true,
+    "fields": {}
+  },
+  {
     "type": "text",
     "named": true,
     "fields": {}
+  },
+  {
+    "type": "title",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "name",
+          "named": true
+        },
+        {
+          "type": "prefix",
+          "named": true
+        }
+      ]
+    }
   },
   {
     "type": "\n",
     "named": false
   },
   {
-    "type": "--",
+    "type": ">",
     "named": false
   },
   {
@@ -152,7 +191,7 @@
     "named": true
   },
   {
-    "type": "comment",
+    "type": "djot",
     "named": true
   },
   {
@@ -160,12 +199,40 @@
     "named": true
   },
   {
+    "type": "markdown",
+    "named": true
+  },
+  {
+    "type": "mediawiki",
+    "named": true
+  },
+  {
     "type": "name",
+    "named": true
+  },
+  {
+    "type": "none",
+    "named": true
+  },
+  {
+    "type": "norg",
+    "named": true
+  },
+  {
+    "type": "org",
     "named": true
   },
   {
     "type": "prefix",
     "named": true
+  },
+  {
+    "type": "|",
+    "named": false
+  },
+  {
+    "type": "~",
+    "named": false
   },
   {
     "type": "—",

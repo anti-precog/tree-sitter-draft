@@ -7,7 +7,7 @@ _HEADER
 ------
 
 (document
-  (header
+  (title
     (prefix)
     (name)))
 
@@ -23,8 +23,8 @@ _ HEADER
 (document
   (ERROR
     (prefix))
-  (comment))
-
+  (paragraph
+    (text)))
 
 ==================
 Not header
@@ -35,4 +35,5 @@ Not header
 ------
 
 (document
-  (comment))
+  (paragraph
+    (text)))

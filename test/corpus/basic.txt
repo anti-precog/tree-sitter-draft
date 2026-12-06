@@ -10,7 +10,7 @@ Narrative.
 ------
 
 (document
-  (header
+  (title
     (prefix)
     (name))
   (paragraph
@@ -78,18 +78,3 @@ Dialogues
 	(speech)
 	(text)
 	(speech)))
-
-
-========
-Comments
-========
-
-	Comment
- Comment
-
-------
-
-(document
-  (comment)
-  (comment))
- 

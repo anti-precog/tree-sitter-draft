@@ -3,65 +3,301 @@
   "name": "draft",
   "rules": {
     "document": {
-      "type": "REPEAT",
-      "content": {
-        "type": "CHOICE",
-        "members": [
-          {
-            "type": "SYMBOL",
-            "name": "header"
-          },
-          {
-            "type": "SYMBOL",
-            "name": "context"
-          },
-          {
-            "type": "SYMBOL",
-            "name": "sub_context"
-          },
-          {
-            "type": "ALIAS",
-            "content": {
-              "type": "SYMBOL",
-              "name": "narration"
-            },
-            "named": true,
-            "value": "paragraph"
-          },
-          {
-            "type": "ALIAS",
-            "content": {
-              "type": "SYMBOL",
-              "name": "quotation"
-            },
-            "named": true,
-            "value": "paragraph"
-          },
-          {
-            "type": "ALIAS",
-            "content": {
-              "type": "SYMBOL",
-              "name": "dialog"
-            },
-            "named": true,
-            "value": "paragraph"
-          },
-          {
-            "type": "SYMBOL",
-            "name": "asterisk"
-          },
-          {
-            "type": "SYMBOL",
-            "name": "comment"
-          },
-          {
-            "type": "SYMBOL",
-            "name": "_eol"
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "REPEAT",
+          "content": {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "section"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "title"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "asterisk"
+              },
+              {
+                "type": "ALIAS",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "narration"
+                },
+                "named": true,
+                "value": "paragraph"
+              },
+              {
+                "type": "ALIAS",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "quotation"
+                },
+                "named": true,
+                "value": "paragraph"
+              },
+              {
+                "type": "ALIAS",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "dialog"
+                },
+                "named": true,
+                "value": "paragraph"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "_eol"
+              }
+            ]
           }
-        ]
-      }
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "footer"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        }
+      ]
     },
-    "header": {
+    "footer": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "_footer_org"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_footer_norg"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_footer_markdown"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_footer_djot"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_footer_mediawiki"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_footer_default"
+        }
+      ]
+    },
+    "_footer_djot": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "TOKEN",
+          "content": {
+            "type": "PATTERN",
+            "value": "~[ \\t]*djot[ \\t]*\\r?\\n"
+          }
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "TOKEN",
+            "content": {
+              "type": "PREC_LEFT",
+              "value": 0,
+              "content": {
+                "type": "REPEAT",
+                "content": {
+                  "type": "PATTERN",
+                  "value": "[\\s\\S]"
+                }
+              }
+            }
+          },
+          "named": true,
+          "value": "djot"
+        }
+      ]
+    },
+    "_footer_org": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "TOKEN",
+          "content": {
+            "type": "PATTERN",
+            "value": "~[ \\t]*org[ \\t]*\\r?\\n"
+          }
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "TOKEN",
+            "content": {
+              "type": "PREC_LEFT",
+              "value": 0,
+              "content": {
+                "type": "REPEAT",
+                "content": {
+                  "type": "PATTERN",
+                  "value": "[\\s\\S]"
+                }
+              }
+            }
+          },
+          "named": true,
+          "value": "org"
+        }
+      ]
+    },
+    "_footer_norg": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "TOKEN",
+          "content": {
+            "type": "PATTERN",
+            "value": "~[ \\t]*norg[ \\t]*\\r?\\n"
+          }
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "TOKEN",
+            "content": {
+              "type": "PREC_LEFT",
+              "value": 0,
+              "content": {
+                "type": "REPEAT",
+                "content": {
+                  "type": "PATTERN",
+                  "value": "[\\s\\S]"
+                }
+              }
+            }
+          },
+          "named": true,
+          "value": "norg"
+        }
+      ]
+    },
+    "_footer_markdown": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "TOKEN",
+          "content": {
+            "type": "PATTERN",
+            "value": "~[ \\t]*(md|markdown)[ \\t]*\\r?\\n"
+          }
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "TOKEN",
+            "content": {
+              "type": "PREC_LEFT",
+              "value": 0,
+              "content": {
+                "type": "REPEAT",
+                "content": {
+                  "type": "PATTERN",
+                  "value": "[\\s\\S]"
+                }
+              }
+            }
+          },
+          "named": true,
+          "value": "markdown"
+        }
+      ]
+    },
+    "_footer_mediawiki": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "TOKEN",
+          "content": {
+            "type": "PATTERN",
+            "value": "~[ \\t]*(wiki|mediawiki)[ \\t]*\\r?\\n"
+          }
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "TOKEN",
+            "content": {
+              "type": "PREC_LEFT",
+              "value": 0,
+              "content": {
+                "type": "REPEAT",
+                "content": {
+                  "type": "PATTERN",
+                  "value": "[\\s\\S]"
+                }
+              }
+            }
+          },
+          "named": true,
+          "value": "mediawiki"
+        }
+      ]
+    },
+    "_footer_default": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "TOKEN",
+          "content": {
+            "type": "STRING",
+            "value": "~"
+          }
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "PATTERN",
+              "value": "\\r?\\n"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "TOKEN",
+            "content": {
+              "type": "PREC_LEFT",
+              "value": 0,
+              "content": {
+                "type": "REPEAT",
+                "content": {
+                  "type": "PATTERN",
+                  "value": "[\\s\\S]"
+                }
+              }
+            }
+          },
+          "named": true,
+          "value": "none"
+        }
+      ]
+    },
+    "title": {
       "type": "SEQ",
       "members": [
         {
@@ -89,11 +325,7 @@
         "value": "[^\\- \\t\\n][^\\n]*"
       }
     },
-    "comment": {
-      "type": "PATTERN",
-      "value": "[ \\t]+[^\\n]*\\n"
-    },
-    "context": {
+    "section": {
       "type": "PREC",
       "value": 1,
       "content": {
@@ -101,15 +333,18 @@
         "members": [
           {
             "type": "STRING",
-            "value": "--"
+            "value": ">"
           },
           {
             "type": "SYMBOL",
             "name": "info"
           },
           {
-            "type": "STRING",
-            "value": "--"
+            "type": "REPEAT",
+            "content": {
+              "type": "SYMBOL",
+              "name": "label"
+            }
           },
           {
             "type": "SYMBOL",
@@ -118,48 +353,24 @@
         ]
       }
     },
-    "sub_context": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "STRING",
-          "value": "--"
-        },
-        {
-          "type": "CHOICE",
+    "context": {
+      "type": "REPEAT1",
+      "content": {
+        "type": "PREC",
+        "value": 1,
+        "content": {
+          "type": "SEQ",
           "members": [
+            {
+              "type": "STRING",
+              "value": "|"
+            },
             {
               "type": "SYMBOL",
               "name": "info"
-            },
-            {
-              "type": "BLANK"
             }
           ]
-        },
-        {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "SYMBOL",
-              "name": "label"
-            },
-            {
-              "type": "BLANK"
-            }
-          ]
-        },
-        {
-          "type": "SYMBOL",
-          "name": "_eol"
         }
-      ]
-    },
-    "info": {
-      "type": "IMMEDIATE_TOKEN",
-      "content": {
-        "type": "PATTERN",
-        "value": " [^\\[\\]\\-\\n]+"
       }
     },
     "label": {
@@ -170,17 +381,32 @@
           "value": "["
         },
         {
-          "type": "IMMEDIATE_TOKEN",
-          "content": {
-            "type": "PATTERN",
-            "value": "[^\\[\\]\\n]+"
-          }
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "IMMEDIATE_TOKEN",
+              "content": {
+                "type": "PATTERN",
+                "value": "[^\\[\\]\\n\\s]+"
+              }
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
         },
         {
           "type": "STRING",
           "value": "]"
         }
       ]
+    },
+    "info": {
+      "type": "IMMEDIATE_TOKEN",
+      "content": {
+        "type": "PATTERN",
+        "value": "[^„”\\[\\]\\-\\n]+"
+      }
     },
     "asterisk": {
       "type": "PATTERN",
@@ -192,6 +418,25 @@
         {
           "type": "SYMBOL",
           "name": "text"
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "context"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "REPEAT",
+          "content": {
+            "type": "SYMBOL",
+            "name": "label"
+          }
         },
         {
           "type": "SYMBOL",
@@ -256,6 +501,25 @@
           }
         },
         {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "context"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "REPEAT",
+          "content": {
+            "type": "SYMBOL",
+            "name": "label"
+          }
+        },
+        {
           "type": "SYMBOL",
           "name": "_eol"
         }
@@ -294,13 +558,41 @@
           "type": "CHOICE",
           "members": [
             {
-              "type": "ALIAS",
-              "content": {
-                "type": "SYMBOL",
-                "name": "_end_speech"
-              },
-              "named": true,
-              "value": "speech"
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "_end_speech"
+                  },
+                  "named": true,
+                  "value": "speech"
+                },
+                {
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "SYMBOL",
+                      "name": "context"
+                    },
+                    {
+                      "type": "BLANK"
+                    }
+                  ]
+                },
+                {
+                  "type": "REPEAT",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "label"
+                  }
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "_eol"
+                }
+              ]
             },
             {
               "type": "SEQ",
@@ -322,6 +614,29 @@
                   },
                   "named": true,
                   "value": "text"
+                },
+                {
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "SYMBOL",
+                      "name": "context"
+                    },
+                    {
+                      "type": "BLANK"
+                    }
+                  ]
+                },
+                {
+                  "type": "REPEAT",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "label"
+                  }
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "_eol"
                 }
               ]
             }
@@ -338,7 +653,7 @@
         },
         {
           "type": "PATTERN",
-          "value": "[^„”\\n]+"
+          "value": "[^„”|\\[\\]\\n]+"
         },
         {
           "type": "STRING",
@@ -348,7 +663,7 @@
     },
     "text": {
       "type": "PATTERN",
-      "value": "[^\\-—_\\*\\[\\]\\t„”\\n][^„”\\n]*"
+      "value": "[^\\-~—|_><\\*\\[\\]\\t„”\\n][^„”|\\[\\]\\n]*"
     },
     "_open_speech": {
       "type": "SEQ",
@@ -359,7 +674,7 @@
         },
         {
           "type": "PATTERN",
-          "value": "[^„”—\\n]+"
+          "value": "[^„”—<\\|\\[\\]\\n]+"
         },
         {
           "type": "STRING",
@@ -376,30 +691,17 @@
         },
         {
           "type": "PATTERN",
-          "value": "[^„”—\\n]+"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "_eol"
+          "value": "[^„”—<\\|\\[\\]\\n]+"
         }
       ]
     },
     "_open_text": {
       "type": "PATTERN",
-      "value": "[^\\t„”—\\n]+"
+      "value": "[^\\t„”—|\\[\\]\\n]+"
     },
     "_end_text": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "PATTERN",
-          "value": "[^\\t„”—\\n]+"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "_eol"
-        }
-      ]
+      "type": "PATTERN",
+      "value": "[^\\t„”—|\\[\\]\\n]+"
     },
     "_eol": {
       "type": "STRING",
