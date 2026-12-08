@@ -20,53 +20,6 @@ module.exports = grammar({
         ),
         optional($.footer),
       ),
-
-    footer: ($) =>
-      choice(
-        $._footer_org,
-        $._footer_norg,
-        $._footer_markdown,
-        $._footer_djot,
-        $._footer_mediawiki,
-        $._footer_default,
-      ),
-
-    _footer_djot: ($) =>
-      seq(
-        token(/~[ \t]*djot[ \t]*\r?\n/),
-        alias(token(prec.left(repeat(/[\s\S]/))), $.djot),
-      ),
-
-    _footer_org: ($) =>
-      seq(
-        token(/~[ \t]*org[ \t]*\r?\n/),
-        alias(token(prec.left(repeat(/[\s\S]/))), $.org),
-      ),
-
-    _footer_norg: ($) =>
-      seq(
-        token(/~[ \t]*norg[ \t]*\r?\n/),
-        alias(token(prec.left(repeat(/[\s\S]/))), $.norg),
-      ),
-
-    _footer_markdown: ($) =>
-      seq(
-        token(/~[ \t]*(md|markdown)[ \t]*\r?\n/),
-        alias(token(prec.left(repeat(/[\s\S]/))), $.markdown),
-      ),
-
-    _footer_mediawiki: ($) =>
-      seq(
-        token(/~[ \t]*(wiki|mediawiki)[ \t]*\r?\n/),
-        alias(token(prec.left(repeat(/[\s\S]/))), $.mediawiki),
-      ),
-
-    _footer_default: ($) =>
-      seq(
-        token("~"),
-        optional(/\r?\n/),
-        alias(token(prec.left(repeat(/[\s\S]/))), $.none),
-      ),
     // ==========================================
     // 1. TITLE
     // ==========================================
@@ -135,7 +88,19 @@ module.exports = grammar({
       ),
 
     // ==========================================
-    // 7. HIDDEN HELPERS
+    // 7. FOOTER
+    // ==========================================
+
+    footer: ($) =>
+      seq(
+        "~",
+        optional(seq(/[ \t]+/, alias(/[a-zA-Z0-9_-]+/, $.lang))),
+        /[ \t]*\r?\n/,
+        optional(alias(token(prec.left(repeat(/[\s\S]/))), $.content)),
+      ),
+
+    // ==========================================
+    // 8. HIDDEN HELPERS
     // ==========================================
     _open_quote: ($) => seq("„", /[^„”|\[\]\n]+/, "”"),
     text: ($) => /[^\-~—|_><\*\[\]\t„”\n][^„”|\[\]\n]*/,

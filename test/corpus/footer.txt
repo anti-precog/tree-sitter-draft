@@ -12,7 +12,7 @@ test
   (paragraph
     (text))
   (footer
-    (none)))
+    (content)))
 
 ===============
 Markdown Footer
@@ -28,70 +28,6 @@ test
   (paragraph
     (text))
   (footer
-    (markdown)))
-
-===============
-Norg Footer
-===============
-
-Narrative.
-~ norg
-test
-
-------
-
-(document
-  (paragraph
-    (text))
-  (footer
-    (norg)))
-
-===============
-Org Footer
-===============
-
-Narrative.
-~ org
-test
-
-------
-
-(document
-  (paragraph
-    (text))
-  (footer
-    (org)))
-
-===============
-Djot Footer
-===============
-
-Narrative.
-~ djot
-test
-
-------
-
-(document
-  (paragraph
-    (text))
-  (footer
-    (djot)))
-
-===============
-Djot Footer
-===============
-
-Narrative.
-~ wiki
-test
-
-------
-
-(document
-  (paragraph
-    (text))
-  (footer
-    (mediawiki)))
-
+    (lang)
+	(content)))
 

@@ -70,233 +70,6 @@
         }
       ]
     },
-    "footer": {
-      "type": "CHOICE",
-      "members": [
-        {
-          "type": "SYMBOL",
-          "name": "_footer_org"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "_footer_norg"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "_footer_markdown"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "_footer_djot"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "_footer_mediawiki"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "_footer_default"
-        }
-      ]
-    },
-    "_footer_djot": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "TOKEN",
-          "content": {
-            "type": "PATTERN",
-            "value": "~[ \\t]*djot[ \\t]*\\r?\\n"
-          }
-        },
-        {
-          "type": "ALIAS",
-          "content": {
-            "type": "TOKEN",
-            "content": {
-              "type": "PREC_LEFT",
-              "value": 0,
-              "content": {
-                "type": "REPEAT",
-                "content": {
-                  "type": "PATTERN",
-                  "value": "[\\s\\S]"
-                }
-              }
-            }
-          },
-          "named": true,
-          "value": "djot"
-        }
-      ]
-    },
-    "_footer_org": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "TOKEN",
-          "content": {
-            "type": "PATTERN",
-            "value": "~[ \\t]*org[ \\t]*\\r?\\n"
-          }
-        },
-        {
-          "type": "ALIAS",
-          "content": {
-            "type": "TOKEN",
-            "content": {
-              "type": "PREC_LEFT",
-              "value": 0,
-              "content": {
-                "type": "REPEAT",
-                "content": {
-                  "type": "PATTERN",
-                  "value": "[\\s\\S]"
-                }
-              }
-            }
-          },
-          "named": true,
-          "value": "org"
-        }
-      ]
-    },
-    "_footer_norg": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "TOKEN",
-          "content": {
-            "type": "PATTERN",
-            "value": "~[ \\t]*norg[ \\t]*\\r?\\n"
-          }
-        },
-        {
-          "type": "ALIAS",
-          "content": {
-            "type": "TOKEN",
-            "content": {
-              "type": "PREC_LEFT",
-              "value": 0,
-              "content": {
-                "type": "REPEAT",
-                "content": {
-                  "type": "PATTERN",
-                  "value": "[\\s\\S]"
-                }
-              }
-            }
-          },
-          "named": true,
-          "value": "norg"
-        }
-      ]
-    },
-    "_footer_markdown": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "TOKEN",
-          "content": {
-            "type": "PATTERN",
-            "value": "~[ \\t]*(md|markdown)[ \\t]*\\r?\\n"
-          }
-        },
-        {
-          "type": "ALIAS",
-          "content": {
-            "type": "TOKEN",
-            "content": {
-              "type": "PREC_LEFT",
-              "value": 0,
-              "content": {
-                "type": "REPEAT",
-                "content": {
-                  "type": "PATTERN",
-                  "value": "[\\s\\S]"
-                }
-              }
-            }
-          },
-          "named": true,
-          "value": "markdown"
-        }
-      ]
-    },
-    "_footer_mediawiki": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "TOKEN",
-          "content": {
-            "type": "PATTERN",
-            "value": "~[ \\t]*(wiki|mediawiki)[ \\t]*\\r?\\n"
-          }
-        },
-        {
-          "type": "ALIAS",
-          "content": {
-            "type": "TOKEN",
-            "content": {
-              "type": "PREC_LEFT",
-              "value": 0,
-              "content": {
-                "type": "REPEAT",
-                "content": {
-                  "type": "PATTERN",
-                  "value": "[\\s\\S]"
-                }
-              }
-            }
-          },
-          "named": true,
-          "value": "mediawiki"
-        }
-      ]
-    },
-    "_footer_default": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "TOKEN",
-          "content": {
-            "type": "STRING",
-            "value": "~"
-          }
-        },
-        {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "PATTERN",
-              "value": "\\r?\\n"
-            },
-            {
-              "type": "BLANK"
-            }
-          ]
-        },
-        {
-          "type": "ALIAS",
-          "content": {
-            "type": "TOKEN",
-            "content": {
-              "type": "PREC_LEFT",
-              "value": 0,
-              "content": {
-                "type": "REPEAT",
-                "content": {
-                  "type": "PATTERN",
-                  "value": "[\\s\\S]"
-                }
-              }
-            }
-          },
-          "named": true,
-          "value": "none"
-        }
-      ]
-    },
     "title": {
       "type": "SEQ",
       "members": [
@@ -639,6 +412,72 @@
                   "name": "_eol"
                 }
               ]
+            }
+          ]
+        }
+      ]
+    },
+    "footer": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "~"
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "PATTERN",
+                  "value": "[ \\t]+"
+                },
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "PATTERN",
+                    "value": "[a-zA-Z0-9_-]+"
+                  },
+                  "named": true,
+                  "value": "lang"
+                }
+              ]
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "PATTERN",
+          "value": "[ \\t]*\\r?\\n"
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "ALIAS",
+              "content": {
+                "type": "TOKEN",
+                "content": {
+                  "type": "PREC_LEFT",
+                  "value": 0,
+                  "content": {
+                    "type": "REPEAT",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "[\\s\\S]"
+                    }
+                  }
+                }
+              },
+              "named": true,
+              "value": "content"
+            },
+            {
+              "type": "BLANK"
             }
           ]
         }
