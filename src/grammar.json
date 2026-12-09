@@ -16,6 +16,10 @@
               },
               {
                 "type": "SYMBOL",
+                "name": "context"
+              },
+              {
+                "type": "SYMBOL",
                 "name": "title"
               },
               {
@@ -106,7 +110,7 @@
         "members": [
           {
             "type": "STRING",
-            "value": ">"
+            "value": "<"
           },
           {
             "type": "SYMBOL",
@@ -127,6 +131,34 @@
       }
     },
     "context": {
+      "type": "PREC",
+      "value": 1,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "STRING",
+            "value": ">"
+          },
+          {
+            "type": "SYMBOL",
+            "name": "info"
+          },
+          {
+            "type": "REPEAT",
+            "content": {
+              "type": "SYMBOL",
+              "name": "label"
+            }
+          },
+          {
+            "type": "SYMBOL",
+            "name": "_eol"
+          }
+        ]
+      }
+    },
+    "note": {
       "type": "REPEAT1",
       "content": {
         "type": "PREC",
@@ -136,7 +168,7 @@
           "members": [
             {
               "type": "STRING",
-              "value": "|"
+              "value": "/"
             },
             {
               "type": "SYMBOL",
@@ -197,7 +229,7 @@
           "members": [
             {
               "type": "SYMBOL",
-              "name": "context"
+              "name": "note"
             },
             {
               "type": "BLANK"
@@ -278,7 +310,7 @@
           "members": [
             {
               "type": "SYMBOL",
-              "name": "context"
+              "name": "note"
             },
             {
               "type": "BLANK"
@@ -347,7 +379,7 @@
                   "members": [
                     {
                       "type": "SYMBOL",
-                      "name": "context"
+                      "name": "note"
                     },
                     {
                       "type": "BLANK"
@@ -393,7 +425,7 @@
                   "members": [
                     {
                       "type": "SYMBOL",
-                      "name": "context"
+                      "name": "note"
                     },
                     {
                       "type": "BLANK"
@@ -492,7 +524,7 @@
         },
         {
           "type": "PATTERN",
-          "value": "[^„”|\\[\\]\\n]+"
+          "value": "[^„”/\\[\\]\\n]+"
         },
         {
           "type": "STRING",
@@ -502,7 +534,7 @@
     },
     "text": {
       "type": "PATTERN",
-      "value": "[^\\-~—|_><\\*\\[\\]\\t„”\\n][^„”|\\[\\]\\n]*"
+      "value": "[^\\-~—/_><\\*\\[\\]\\t„”\\n][^„”/\\[\\]\\n]*"
     },
     "_open_speech": {
       "type": "SEQ",
@@ -513,7 +545,7 @@
         },
         {
           "type": "PATTERN",
-          "value": "[^„”—<\\|\\[\\]\\n]+"
+          "value": "[^„”—<\\/\\[\\]\\n]+"
         },
         {
           "type": "STRING",
@@ -530,17 +562,17 @@
         },
         {
           "type": "PATTERN",
-          "value": "[^„”—<\\|\\[\\]\\n]+"
+          "value": "[^„”—<\\/\\[\\]\\n]+"
         }
       ]
     },
     "_open_text": {
       "type": "PATTERN",
-      "value": "[^\\t„”—|\\[\\]\\n]+"
+      "value": "[^\\t„”—/\\[\\]\\n]+"
     },
     "_end_text": {
       "type": "PATTERN",
-      "value": "[^\\t„”—|\\[\\]\\n]+"
+      "value": "[^\\t„”—/\\[\\]\\n]+"
     },
     "_eol": {
       "type": "STRING",

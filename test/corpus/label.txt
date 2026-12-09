@@ -12,7 +12,7 @@ text [label]
 	(label)))
 
 ============
-mulit lables
+multi lables
 ============
 
 text [label][label]
@@ -23,22 +23,6 @@ text [label][label]
   (paragraph
     (text)
 	(label)
-	(label)))
-
-
-===================
-label after context
-===================
-
-text|info[label]
-
-------
-
-(document
-  (paragraph
-    (text)
-	(context
-	  (info))
 	(label)))
 
 

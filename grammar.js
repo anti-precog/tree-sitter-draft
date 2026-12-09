@@ -10,6 +10,7 @@ module.exports = grammar({
         repeat(
           choice(
             $.section, // meta
+            $.context, // meta
             $.title,
             $.asterisk,
             alias($.narration, $.paragraph),
@@ -31,8 +32,9 @@ module.exports = grammar({
     // ==========================================
     // 2. SECTION
     // ==========================================
-    section: ($) => prec(1, seq(">", $.info, repeat($.label), $._eol)),
-    context: ($) => repeat1(prec(1, seq("|", $.info))),
+    section: ($) => prec(1, seq("<", $.info, repeat($.label), $._eol)),
+    context: ($) => prec(1, seq(">", $.info, repeat($.label), $._eol)),
+    note: ($) => repeat1(prec(1, seq("/", $.info))),
 
     label: ($) => seq("[", optional(token.immediate(/[^\[\]\n\s]+/)), "]"),
     info: ($) => token.immediate(/[^„”\[\]\-\n]+/),
@@ -45,7 +47,7 @@ module.exports = grammar({
     // ==========================================
     // 4. NARRATION
     // ==========================================
-    narration: ($) => seq($.text, optional($.context), repeat($.label), $._eol),
+    narration: ($) => seq($.text, optional($.note), repeat($.label), $._eol),
 
     // ==========================================
     // 5. QUOTATION
@@ -57,7 +59,7 @@ module.exports = grammar({
           alias($._open_quote, $.quote),
         ),
         repeat(choice($.text, alias($._open_quote, $.quote))),
-        optional($.context),
+        optional($.note),
         repeat($.label),
         $._eol,
       ),
@@ -73,14 +75,14 @@ module.exports = grammar({
         choice(
           seq(
             alias($._end_speech, $.speech),
-            optional($.context),
+            optional($.note),
             repeat($.label),
             $._eol,
           ),
           seq(
             alias($._open_speech, $.speech),
             alias($._end_text, $.text),
-            optional($.context),
+            optional($.note),
             repeat($.label),
             $._eol,
           ),
@@ -102,14 +104,14 @@ module.exports = grammar({
     // ==========================================
     // 8. HIDDEN HELPERS
     // ==========================================
-    _open_quote: ($) => seq("„", /[^„”|\[\]\n]+/, "”"),
-    text: ($) => /[^\-~—|_><\*\[\]\t„”\n][^„”|\[\]\n]*/,
+    _open_quote: ($) => seq("„", /[^„”/\[\]\n]+/, "”"),
+    text: ($) => /[^\-~—/_><\*\[\]\t„”\n][^„”/\[\]\n]*/,
 
-    _open_speech: ($) => seq("—", /[^„”—<\|\[\]\n]+/, "—"),
-    _end_speech: ($) => seq("—", /[^„”—<\|\[\]\n]+/),
+    _open_speech: ($) => seq("—", /[^„”—<\/\[\]\n]+/, "—"),
+    _end_speech: ($) => seq("—", /[^„”—<\/\[\]\n]+/),
 
-    _open_text: ($) => /[^\t„”—|\[\]\n]+/,
-    _end_text: ($) => /[^\t„”—|\[\]\n]+/,
+    _open_text: ($) => /[^\t„”—/\[\]\n]+/,
+    _end_text: ($) => /[^\t„”—/\[\]\n]+/,
 
     _eol: ($) => "\n",
   },

@@ -1,8 +1,24 @@
 =======
+context
+=======
+
+text
+> section
+
+------
+
+(document
+  (paragraph
+    (text))
+  (context
+    (info)))
+
+
+=======
 section
 =======
 
-> context
+< section
 
 ------
 
@@ -11,59 +27,57 @@ section
     (info)))
 
 =======
-context
+notes
 =======
 
-text|info
-text |info
-text| info
+text/info
+text /info
+text/ info
 
 ------
 
 (document
   (paragraph
     (text)
-	(context
+	(note
 	  (info)))
   (paragraph
     (text)
-	(context
+	(note
 	  (info)))
   (paragraph
     (text)
-	(context
+	(note
 	  (info))))
 
 
-
-
 ===========
-mix context
+mix notes
 ===========
 
-text|info
-— dialogue.|info
-— dialogue — narrative.|info
-„quote”|info
+text/info
+— dialogue./info
+— dialogue — narrative./info
+„quote”/info
 
 ------
 
 (document
   (paragraph
     (text)
-	(context
+	(note
 	  (info)))
   (paragraph
     (speech)
-	(context
+	(note
 	  (info)))
   (paragraph
     (speech)
 	(text)
-	(context
+	(note
 	  (info)))
   (paragraph
 	(quote)
-	(context
+	(note
 	  (info))))
 
