@@ -11,6 +11,8 @@ module.exports = grammar({
           choice(
             $.section, // meta
             $.context, // meta
+            $.note,
+            $.hide_note,
             $.title,
             $.asterisk,
             alias($.narration, $.paragraph),
@@ -34,10 +36,11 @@ module.exports = grammar({
     // ==========================================
     section: ($) => prec(1, seq("<", $.info, repeat($.label), $._eol)),
     context: ($) => prec(1, seq(">", $.info, repeat($.label), $._eol)),
-    note: ($) => repeat1(prec(1, seq("/", $.info))),
+    note: ($) => prec(1, seq("/", $.info)),
+    hide_note: ($) => prec(1, seq("//", $.info)),
 
     label: ($) => seq("[", optional(token.immediate(/[^\[\]\n\s]+/)), "]"),
-    info: ($) => token.immediate(/[^„”\[\]\-\n]+/),
+    info: ($) => token.immediate(/[^„”\\\[\]\n]+/),
 
     // ==========================================
     // 3. ASTERISK
@@ -47,7 +50,13 @@ module.exports = grammar({
     // ==========================================
     // 4. NARRATION
     // ==========================================
-    narration: ($) => seq($.text, optional($.note), repeat($.label), $._eol),
+    narration: ($) =>
+      seq(
+        $.text,
+        optional(choice($.note, $.hide_note)),
+        repeat($.label),
+        $._eol,
+      ),
 
     // ==========================================
     // 5. QUOTATION
@@ -59,7 +68,7 @@ module.exports = grammar({
           alias($._open_quote, $.quote),
         ),
         repeat(choice($.text, alias($._open_quote, $.quote))),
-        optional($.note),
+        optional(choice($.note, $.hide_note)),
         repeat($.label),
         $._eol,
       ),
@@ -75,14 +84,14 @@ module.exports = grammar({
         choice(
           seq(
             alias($._end_speech, $.speech),
-            optional($.note),
+            optional(choice($.note, $.hide_note)),
             repeat($.label),
             $._eol,
           ),
           seq(
             alias($._open_speech, $.speech),
             alias($._end_text, $.text),
-            optional($.note),
+            optional(choice($.note, $.hide_note)),
             repeat($.label),
             $._eol,
           ),

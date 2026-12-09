@@ -26,9 +26,9 @@ section
   (section
     (info)))
 
-=======
+=====
 notes
-=======
+=====
 
 text/info
 text /info
@@ -51,9 +51,9 @@ text/ info
 	  (info))))
 
 
-===========
+=========
 mix notes
-===========
+=========
 
 text/info
 — dialogue./info
@@ -80,4 +80,20 @@ text/info
 	(quote)
 	(note
 	  (info))))
+
+
+==========
+hide notes
+==========
+
+text//info
+
+------
+
+(document
+  (paragraph
+    (text)
+	(hide_note
+	  (info))))
+
 
