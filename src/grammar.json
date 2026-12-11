@@ -190,7 +190,7 @@
       "type": "IMMEDIATE_TOKEN",
       "content": {
         "type": "PATTERN",
-        "value": "[^„”\\\\\\[\\]\\n]+"
+        "value": "[^„”\\\\\\n]+"
       }
     },
     "asterisk": {
@@ -526,7 +526,7 @@
         },
         {
           "type": "PATTERN",
-          "value": "[^„“”«»/\\[\\]\\n]+"
+          "value": "[^„“”«»/\\n]+"
         },
         {
           "type": "STRING",
@@ -543,7 +543,7 @@
         },
         {
           "type": "PATTERN",
-          "value": "[^„“”«»/\\[\\]\\n]+"
+          "value": "[^„“”«»/\\n]+"
         },
         {
           "type": "STRING",
@@ -560,7 +560,7 @@
         },
         {
           "type": "PATTERN",
-          "value": "[^„“”«»/\\[\\]\\n]+"
+          "value": "[^„“”«»/\\n]+"
         },
         {
           "type": "STRING",
@@ -577,7 +577,7 @@
         },
         {
           "type": "PATTERN",
-          "value": "[^„“”«»/\\[\\]\\n]+"
+          "value": "[^„“”«»/\\n]+"
         },
         {
           "type": "STRING",
@@ -594,7 +594,7 @@
         },
         {
           "type": "PATTERN",
-          "value": "[^„“”«»/\\[\\]\\n]+"
+          "value": "[^„“”«»/\\n]+"
         },
         {
           "type": "STRING",
@@ -611,7 +611,7 @@
         },
         {
           "type": "PATTERN",
-          "value": "[^„“”«»/\\[\\]\\n]+"
+          "value": "[^„“”«»/\\n]+"
         },
         {
           "type": "STRING",
@@ -621,7 +621,7 @@
     },
     "text": {
       "type": "PATTERN",
-      "value": "[^\\-~—–/_><\\*\\[\\]\\t„“”«»\\n][^„“”«»/\\[\\]\\n]*"
+      "value": "[^\\-~—–/_><\\*\\t„“”«»\\n][^„“”«»/\\n]*"
     },
     "_open_speech": {
       "type": "SEQ",
@@ -641,7 +641,7 @@
         },
         {
           "type": "PATTERN",
-          "value": "[^„“”«»—–<\\/\\[\\]\\n]+"
+          "value": "[^„“”«»—–<\\/\\n]+"
         },
         {
           "type": "CHOICE",
@@ -676,17 +676,17 @@
         },
         {
           "type": "PATTERN",
-          "value": "[^„“”«»—–<\\/\\[\\]\\n]+"
+          "value": "[^„“”«»—–<\\/\\n]+"
         }
       ]
     },
     "_open_text": {
       "type": "PATTERN",
-      "value": "[^\\t„“”«»—–/\\[\\]\\n]+"
+      "value": "[^\\t„“”«»—–/\\n]+"
     },
     "_end_text": {
       "type": "PATTERN",
-      "value": "[^\\t„“”«»—–/\\[\\]\\n]+"
+      "value": "[^\\t„“”«»—–/\\n]+"
     },
     "_eol": {
       "type": "STRING",
