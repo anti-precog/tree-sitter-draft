@@ -34,12 +34,11 @@ module.exports = grammar({
     // ==========================================
     // 2. SECTION
     // ==========================================
-    section: ($) => prec(1, seq("<", $.info, repeat($.label), $._eol)),
-    context: ($) => prec(1, seq(">", $.info, repeat($.label), $._eol)),
+    section: ($) => prec(1, seq("<", $.info, $._eol)),
+    context: ($) => prec(1, seq(">", $.info, $._eol)),
     note: ($) => prec(1, seq("/", $.info)),
     hide_note: ($) => prec(1, seq("//", $.info)),
 
-    label: ($) => seq("[", optional(token.immediate(/[^\[\]\n\s]+/)), "]"),
     info: ($) => token.immediate(/[^„”\\\[\]\n]+/),
 
     // ==========================================
@@ -51,12 +50,7 @@ module.exports = grammar({
     // 4. NARRATION
     // ==========================================
     narration: ($) =>
-      seq(
-        $.text,
-        optional(choice($.note, $.hide_note)),
-        repeat($.label),
-        $._eol,
-      ),
+      seq($.text, optional(choice($.note, $.hide_note)), $._eol),
 
     // ==========================================
     // 5. QUOTATION
@@ -66,7 +60,6 @@ module.exports = grammar({
         choice(seq($.text, $.quote), $.quote),
         repeat(choice($.text, $.quote)),
         optional(choice($.note, $.hide_note)),
-        repeat($.label),
         $._eol,
       ),
 
@@ -82,14 +75,12 @@ module.exports = grammar({
           seq(
             alias($._end_speech, $.speech),
             optional(choice($.note, $.hide_note)),
-            repeat($.label),
             $._eol,
           ),
           seq(
             alias($._open_speech, $.speech),
             alias($._end_text, $.text),
             optional(choice($.note, $.hide_note)),
-            repeat($.label),
             $._eol,
           ),
         ),

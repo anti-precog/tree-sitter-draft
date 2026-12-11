@@ -4,15 +4,11 @@
     "named": true,
     "fields": {},
     "children": {
-      "multiple": true,
+      "multiple": false,
       "required": true,
       "types": [
         {
           "type": "info",
-          "named": true
-        },
-        {
-          "type": "label",
           "named": true
         }
       ]
@@ -97,11 +93,6 @@
     }
   },
   {
-    "type": "label",
-    "named": true,
-    "fields": {}
-  },
-  {
     "type": "note",
     "named": true,
     "fields": {},
@@ -126,10 +117,6 @@
       "types": [
         {
           "type": "hide_note",
-          "named": true
-        },
-        {
-          "type": "label",
           "named": true
         },
         {
@@ -161,15 +148,11 @@
     "named": true,
     "fields": {},
     "children": {
-      "multiple": true,
+      "multiple": false,
       "required": true,
       "types": [
         {
           "type": "info",
-          "named": true
-        },
-        {
-          "type": "label",
           "named": true
         }
       ]
@@ -222,14 +205,6 @@
   },
   {
     "type": ">",
-    "named": false
-  },
-  {
-    "type": "[",
-    "named": false
-  },
-  {
-    "type": "]",
     "named": false
   },
   {
