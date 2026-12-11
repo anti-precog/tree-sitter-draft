@@ -621,22 +621,40 @@
     },
     "text": {
       "type": "PATTERN",
-      "value": "[^\\-~—/_><\\*\\[\\]\\t„“”«»\\n][^„“”«»/\\[\\]\\n]*"
+      "value": "[^\\-~—–/_><\\*\\[\\]\\t„“”«»\\n][^„“”«»/\\[\\]\\n]*"
     },
     "_open_speech": {
       "type": "SEQ",
       "members": [
         {
-          "type": "STRING",
-          "value": "—"
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "STRING",
+              "value": "—"
+            },
+            {
+              "type": "STRING",
+              "value": "–"
+            }
+          ]
         },
         {
           "type": "PATTERN",
-          "value": "[^„“”«»—<\\/\\[\\]\\n]+"
+          "value": "[^„“”«»—–<\\/\\[\\]\\n]+"
         },
         {
-          "type": "STRING",
-          "value": "—"
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "STRING",
+              "value": "—"
+            },
+            {
+              "type": "STRING",
+              "value": "–"
+            }
+          ]
         }
       ]
     },
@@ -644,22 +662,31 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "STRING",
-          "value": "—"
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "STRING",
+              "value": "—"
+            },
+            {
+              "type": "STRING",
+              "value": "–"
+            }
+          ]
         },
         {
           "type": "PATTERN",
-          "value": "[^„“”«»—<\\/\\[\\]\\n]+"
+          "value": "[^„“”«»—–<\\/\\[\\]\\n]+"
         }
       ]
     },
     "_open_text": {
       "type": "PATTERN",
-      "value": "[^\\t„“”«»—/\\[\\]\\n]+"
+      "value": "[^\\t„“”«»—–/\\[\\]\\n]+"
     },
     "_end_text": {
       "type": "PATTERN",
-      "value": "[^\\t„“”«»—/\\[\\]\\n]+"
+      "value": "[^\\t„“”«»—–/\\[\\]\\n]+"
     },
     "_eol": {
       "type": "STRING",

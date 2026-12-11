@@ -45,9 +45,9 @@ Narrative — inclusion — narrative.
   (paragraph
     (text)))
 
-=========
-Dialogues
-=========
+===================
+Dialogues (em-dash)
+===================
 
 — dialogue.
 — dialogue — narrative.
@@ -79,3 +79,36 @@ Dialogues
 	(text)
 	(speech)))
 
+===================
+Dialogues (en-dash)
+===================
+
+– dialogue.
+– dialogue – narrative.
+– dialogue – narrative – dialogue.
+– dialogue – narrative – dialogue – narrative.
+– dialogue – narrative – dialogue – narrative – dialogue.
+
+------
+
+(document
+  (paragraph
+	(speech))
+  (paragraph
+	(speech)
+	(text))
+  (paragraph
+	(speech)
+	(text)
+	(speech))
+  (paragraph
+	(speech)
+	(text)
+	(speech)
+	(text))
+  (paragraph
+	(speech)
+	(text)
+	(speech)
+	(text)
+	(speech)))
