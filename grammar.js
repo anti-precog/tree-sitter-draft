@@ -63,11 +63,8 @@ module.exports = grammar({
     // ==========================================
     quotation: ($) =>
       seq(
-        choice(
-          seq($.text, alias($._open_quote, $.quote)),
-          alias($._open_quote, $.quote),
-        ),
-        repeat(choice($.text, alias($._open_quote, $.quote))),
+        choice(seq($.text, $.quote), $.quote),
+        repeat(choice($.text, $.quote)),
         optional(choice($.note, $.hide_note)),
         repeat($.label),
         $._eol,
@@ -113,7 +110,7 @@ module.exports = grammar({
     // ==========================================
     // 8. HIDDEN HELPERS
     // ==========================================
-    _open_quote: ($) => seq("„", /[^„”/\[\]\n]+/, "”"),
+    quote: ($) => seq("„", /[^„”/\[\]\n]+/, "”"),
     text: ($) => /[^\-~—/_><\*\[\]\t„”\n][^„”/\[\]\n]*/,
 
     _open_speech: ($) => seq("—", /[^„”—<\/\[\]\n]+/, "—"),

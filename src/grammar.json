@@ -294,24 +294,14 @@
                   "name": "text"
                 },
                 {
-                  "type": "ALIAS",
-                  "content": {
-                    "type": "SYMBOL",
-                    "name": "_open_quote"
-                  },
-                  "named": true,
-                  "value": "quote"
+                  "type": "SYMBOL",
+                  "name": "quote"
                 }
               ]
             },
             {
-              "type": "ALIAS",
-              "content": {
-                "type": "SYMBOL",
-                "name": "_open_quote"
-              },
-              "named": true,
-              "value": "quote"
+              "type": "SYMBOL",
+              "name": "quote"
             }
           ]
         },
@@ -325,13 +315,8 @@
                 "name": "text"
               },
               {
-                "type": "ALIAS",
-                "content": {
-                  "type": "SYMBOL",
-                  "name": "_open_quote"
-                },
-                "named": true,
-                "value": "quote"
+                "type": "SYMBOL",
+                "name": "quote"
               }
             ]
           }
@@ -573,7 +558,7 @@
         }
       ]
     },
-    "_open_quote": {
+    "quote": {
       "type": "SEQ",
       "members": [
         {
