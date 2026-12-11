@@ -299,6 +299,35 @@
         }
       ]
     },
+    "quote": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "_quote_9966"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_quote_9999"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_quote_6699"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_quote_9999_top"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_quote_guillemet_in"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_quote_guillemet_out"
+        }
+      ]
+    },
     "dialog": {
       "type": "SEQ",
       "members": [
@@ -488,7 +517,7 @@
         }
       ]
     },
-    "quote": {
+    "_quote_9966": {
       "type": "SEQ",
       "members": [
         {
@@ -497,7 +526,24 @@
         },
         {
           "type": "PATTERN",
-          "value": "[^„”/\\[\\]\\n]+"
+          "value": "[^„“”«»/\\[\\]\\n]+"
+        },
+        {
+          "type": "STRING",
+          "value": "“"
+        }
+      ]
+    },
+    "_quote_9999": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "„"
+        },
+        {
+          "type": "PATTERN",
+          "value": "[^„“”«»/\\[\\]\\n]+"
         },
         {
           "type": "STRING",
@@ -505,9 +551,77 @@
         }
       ]
     },
+    "_quote_6699": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "“"
+        },
+        {
+          "type": "PATTERN",
+          "value": "[^„“”«»/\\[\\]\\n]+"
+        },
+        {
+          "type": "STRING",
+          "value": "”"
+        }
+      ]
+    },
+    "_quote_9999_top": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "”"
+        },
+        {
+          "type": "PATTERN",
+          "value": "[^„“”«»/\\[\\]\\n]+"
+        },
+        {
+          "type": "STRING",
+          "value": "”"
+        }
+      ]
+    },
+    "_quote_guillemet_in": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "«"
+        },
+        {
+          "type": "PATTERN",
+          "value": "[^„“”«»/\\[\\]\\n]+"
+        },
+        {
+          "type": "STRING",
+          "value": "»"
+        }
+      ]
+    },
+    "_quote_guillemet_out": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "»"
+        },
+        {
+          "type": "PATTERN",
+          "value": "[^„“”«»/\\[\\]\\n]+"
+        },
+        {
+          "type": "STRING",
+          "value": "«"
+        }
+      ]
+    },
     "text": {
       "type": "PATTERN",
-      "value": "[^\\-~—/_><\\*\\[\\]\\t„”\\n][^„”/\\[\\]\\n]*"
+      "value": "[^\\-~—/_><\\*\\[\\]\\t„“”«»\\n][^„“”«»/\\[\\]\\n]*"
     },
     "_open_speech": {
       "type": "SEQ",
@@ -518,7 +632,7 @@
         },
         {
           "type": "PATTERN",
-          "value": "[^„”—<\\/\\[\\]\\n]+"
+          "value": "[^„“”«»—<\\/\\[\\]\\n]+"
         },
         {
           "type": "STRING",
@@ -535,17 +649,17 @@
         },
         {
           "type": "PATTERN",
-          "value": "[^„”—<\\/\\[\\]\\n]+"
+          "value": "[^„“”«»—<\\/\\[\\]\\n]+"
         }
       ]
     },
     "_open_text": {
       "type": "PATTERN",
-      "value": "[^\\t„”—/\\[\\]\\n]+"
+      "value": "[^\\t„“”«»—/\\[\\]\\n]+"
     },
     "_end_text": {
       "type": "PATTERN",
-      "value": "[^\\t„”—/\\[\\]\\n]+"
+      "value": "[^\\t„“”«»—/\\[\\]\\n]+"
     },
     "_eol": {
       "type": "STRING",

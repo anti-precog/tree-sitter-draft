@@ -97,6 +97,39 @@ Narrative inside
     (text)
 	(quote)))
 
+================
+Multilang quotes
+================
+
+„Quote in 99 66 style“
+„Quote in 99 99 style”
+“Quote in 66 99 style”
+”Quote in 99 99 top style”
+«Quote in guillemet in style»
+»Quote in guillemet out style«
+
+------
+
+(document
+  (paragraph
+	(quote))
+  (paragraph
+	(quote))
+  (paragraph
+	(quote))
+  (paragraph
+	(quote))
+  (paragraph
+	(quote))
+  (paragraph
+	(quote)))
+
+
+
+
+
+
+
 
 
 
