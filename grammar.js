@@ -50,7 +50,12 @@ module.exports = grammar({
     // 4. NARRATION
     // ==========================================
     narration: ($) =>
-      seq($.text, optional(choice($.note, $.hide_note)), $._eol),
+      seq(
+        $.text,
+        repeat($.anchor),
+        optional(choice($.note, $.hide_note)),
+        $._eol,
+      ),
 
     // ==========================================
     // 5. QUOTATION
@@ -59,6 +64,7 @@ module.exports = grammar({
       seq(
         choice(seq($.text, $.quote), $.quote),
         repeat(choice($.text, $.quote)),
+        repeat($.anchor),
         optional(choice($.note, $.hide_note)),
         $._eol,
       ),
@@ -84,12 +90,14 @@ module.exports = grammar({
         choice(
           seq(
             alias($._end_speech, $.speech),
+            repeat($.anchor),
             optional(choice($.note, $.hide_note)),
             $._eol,
           ),
           seq(
             alias($._open_speech, $.speech),
             alias($._end_text, $.text),
+            repeat($.anchor),
             optional(choice($.note, $.hide_note)),
             $._eol,
           ),
@@ -112,21 +120,23 @@ module.exports = grammar({
     // 8. HIDDEN HELPERS
     // ==========================================
 
-    _quote_9966: ($) => seq("„", /[^„“”«»/\n]+/, "“"),
-    _quote_9999: ($) => seq("„", /[^„“”«»/\n]+/, "”"),
-    _quote_6699: ($) => seq("“", /[^„“”«»/\n]+/, "”"),
-    _quote_9999_top: ($) => seq("”", /[^„“”«»/\n]+/, "”"),
-    _quote_guillemet_in: ($) => seq("«", /[^„“”«»/\n]+/, "»"),
-    _quote_guillemet_out: ($) => seq("»", /[^„“”«»/\n]+/, "«"),
+    _quote_9966: ($) => seq("„", /[^\[\]„“”«»/\n]+/, "“"),
+    _quote_9999: ($) => seq("„", /[^\[\]„“”«»/\n]+/, "”"),
+    _quote_6699: ($) => seq("“", /[^\[\]„“”«»/\n]+/, "”"),
+    _quote_9999_top: ($) => seq("”", /[^\[\]„“”«»/\n]+/, "”"),
+    _quote_guillemet_in: ($) => seq("«", /[^\[\]„“”«»/\n]+/, "»"),
+    _quote_guillemet_out: ($) => seq("»", /[^\[\]„“”«»/\n]+/, "«"),
 
-    text: ($) => /[^\-~—–/_><\*\t„“”«»\n][^„“”«»/\n]*/,
+    anchor: ($) => seq("[", /[^\[\]„“”«»/\n]+/, "]"),
+
+    text: ($) => /[^\-~\[\]—–/_><\*\t„“”«»\n][^„“”\[\]«»/\n]*/,
 
     _open_speech: ($) =>
-      seq(choice("—", "–"), /[^„“”«»—–<\/\n]+/, choice("—", "–")),
-    _end_speech: ($) => seq(choice("—", "–"), /[^„“”«»—–<\/\n]+/),
+      seq(choice("—", "–"), /[^\[\]„“”«»—–<\/\n]+/, choice("—", "–")),
+    _end_speech: ($) => seq(choice("—", "–"), /[^\[\]„“”«»—–<\/\n]+/),
 
-    _open_text: ($) => /[^\t„“”«»—–/\n]+/,
-    _end_text: ($) => /[^\t„“”«»—–/\n]+/,
+    _open_text: ($) => /[^\t\[\]„“”«»—–/\n]+/,
+    _end_text: ($) => /[^\t\[\]„“”«»—–/\n]+/,
 
     _eol: ($) => "\n",
   },

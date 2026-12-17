@@ -205,6 +205,13 @@
           "name": "text"
         },
         {
+          "type": "REPEAT",
+          "content": {
+            "type": "SYMBOL",
+            "name": "anchor"
+          }
+        },
+        {
           "type": "CHOICE",
           "members": [
             {
@@ -270,6 +277,13 @@
                 "name": "quote"
               }
             ]
+          }
+        },
+        {
+          "type": "REPEAT",
+          "content": {
+            "type": "SYMBOL",
+            "name": "anchor"
           }
         },
         {
@@ -373,6 +387,13 @@
                   "value": "speech"
                 },
                 {
+                  "type": "REPEAT",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "anchor"
+                  }
+                },
+                {
                   "type": "CHOICE",
                   "members": [
                     {
@@ -419,6 +440,13 @@
                   },
                   "named": true,
                   "value": "text"
+                },
+                {
+                  "type": "REPEAT",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "anchor"
+                  }
                 },
                 {
                   "type": "CHOICE",
@@ -526,7 +554,7 @@
         },
         {
           "type": "PATTERN",
-          "value": "[^„“”«»/\\n]+"
+          "value": "[^\\[\\]„“”«»/\\n]+"
         },
         {
           "type": "STRING",
@@ -543,7 +571,7 @@
         },
         {
           "type": "PATTERN",
-          "value": "[^„“”«»/\\n]+"
+          "value": "[^\\[\\]„“”«»/\\n]+"
         },
         {
           "type": "STRING",
@@ -560,7 +588,7 @@
         },
         {
           "type": "PATTERN",
-          "value": "[^„“”«»/\\n]+"
+          "value": "[^\\[\\]„“”«»/\\n]+"
         },
         {
           "type": "STRING",
@@ -577,7 +605,7 @@
         },
         {
           "type": "PATTERN",
-          "value": "[^„“”«»/\\n]+"
+          "value": "[^\\[\\]„“”«»/\\n]+"
         },
         {
           "type": "STRING",
@@ -594,7 +622,7 @@
         },
         {
           "type": "PATTERN",
-          "value": "[^„“”«»/\\n]+"
+          "value": "[^\\[\\]„“”«»/\\n]+"
         },
         {
           "type": "STRING",
@@ -611,7 +639,7 @@
         },
         {
           "type": "PATTERN",
-          "value": "[^„“”«»/\\n]+"
+          "value": "[^\\[\\]„“”«»/\\n]+"
         },
         {
           "type": "STRING",
@@ -619,9 +647,26 @@
         }
       ]
     },
+    "anchor": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "["
+        },
+        {
+          "type": "PATTERN",
+          "value": "[^\\[\\]„“”«»/\\n]+"
+        },
+        {
+          "type": "STRING",
+          "value": "]"
+        }
+      ]
+    },
     "text": {
       "type": "PATTERN",
-      "value": "[^\\-~—–/_><\\*\\t„“”«»\\n][^„“”«»/\\n]*"
+      "value": "[^\\-~\\[\\]—–/_><\\*\\t„“”«»\\n][^„“”\\[\\]«»/\\n]*"
     },
     "_open_speech": {
       "type": "SEQ",
@@ -641,7 +686,7 @@
         },
         {
           "type": "PATTERN",
-          "value": "[^„“”«»—–<\\/\\n]+"
+          "value": "[^\\[\\]„“”«»—–<\\/\\n]+"
         },
         {
           "type": "CHOICE",
@@ -676,17 +721,17 @@
         },
         {
           "type": "PATTERN",
-          "value": "[^„“”«»—–<\\/\\n]+"
+          "value": "[^\\[\\]„“”«»—–<\\/\\n]+"
         }
       ]
     },
     "_open_text": {
       "type": "PATTERN",
-      "value": "[^\\t„“”«»—–/\\n]+"
+      "value": "[^\\t\\[\\]„“”«»—–/\\n]+"
     },
     "_end_text": {
       "type": "PATTERN",
-      "value": "[^\\t„“”«»—–/\\n]+"
+      "value": "[^\\t\\[\\]„“”«»—–/\\n]+"
     },
     "_eol": {
       "type": "STRING",

@@ -1,5 +1,10 @@
 [
   {
+    "type": "anchor",
+    "named": true,
+    "fields": {}
+  },
+  {
     "type": "context",
     "named": true,
     "fields": {},
@@ -116,6 +121,10 @@
       "required": true,
       "types": [
         {
+          "type": "anchor",
+          "named": true
+        },
+        {
           "type": "hide_note",
           "named": true
         },
@@ -205,6 +214,14 @@
   },
   {
     "type": ">",
+    "named": false
+  },
+  {
+    "type": "[",
+    "named": false
+  },
+  {
+    "type": "]",
     "named": false
   },
   {
